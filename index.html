@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="pt-BR" class="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100f0c">
+<title>Roberto Caliman · Veículos</title>
+<meta name="description" content="Roberto Caliman, diretor de cena e diretor de fotografia, São Paulo. Portfólio de veículos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://betocaliman.github.io/portfolio/">
+<meta property="og:title" content="Roberto Caliman, diretor de cena e diretor de fotografia">
+<meta property="og:description" content="Portfólio de veículos: Stock Car Brasil, 2017 e 2018.">
+<meta property="og:image" content="https://betocaliman.github.io/portfolio/img/cartao-nome.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="v/topo.jpg" as="image" fetchpriority="high">
+<style>
+/* Direção A, "Montagem" (30/11): a página corre como um filme, uma sequência por vez; cartelas grandes entre as seções. */
+/* (02/12) letra em WOFF2 só com o que a página usa: peso 400 a 800, largura 100 a 125, latim (ferramentas/ux-fonte.py) */
+@font-face{font-family:Archivo;src:url(fontes/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:block}
+:root{
+  --campo:#100f0c;      /* fundo, L* ~5 */
+  --amarelo:#f4e850;    /* 244,232,80 El Amarillo, L* ~90 */
+  --claro:#f0eee6;      /* 240,238,230 */
+  --apagado:#a9a69b;
+  --fio:#4a473e;        /* L* 30: fio de ficha, ΔL* 26 contra o campo */
+  --g:clamp(16px,5vw,96px);    /* margem lateral */
+  --ar:clamp(56px,10vh,128px); /* respiro entre planos */
+  --vermelho:#c0281e;   /* L* 43, só na faixa de pintura (amarelo e claro nunca encostam: campo entre eles) */
+}
+.folha{overflow:clip}   /* a faixa de pintura passa por cima da tela inteira sem criar rolagem */
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--campo);color:var(--claro);-webkit-text-size-adjust:100%;color-scheme:dark;scrollbar-color:#57534a var(--campo)}
+::selection{background:var(--amarelo);color:var(--campo)}
+:focus-visible{outline:2px solid var(--amarelo);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+body{font-family:Archivo,system-ui,sans-serif;font-weight:400;font-stretch:100%;line-height:1.45;background:var(--campo)}
+html.pt [lang=en], html.en [lang=pt]{display:none!important}
+a{color:var(--claro);text-decoration:underline;text-decoration-color:var(--amarelo);text-underline-offset:4px;text-decoration-thickness:2px}
+a:hover{color:var(--amarelo)}
+
+/* palavra-chave: Archivo Expanded ExtraBold em versal */
+.chave{font-weight:800;font-stretch:125%;text-transform:uppercase;color:var(--amarelo);letter-spacing:0;line-height:.92}
+/* alinhamento pela tinta: recuo lateral medido no optico (fração do corpo) */
+.l-R,.l-D,.l-P,.l-E,.l-M,.l-I,.l-B,.l-H{margin-left:-.085em;--r:.085em}
+.l-C,.l-O,.l-G{margin-left:-.055em;--r:.055em}
+.l-T{margin-left:-.024em;--r:.024em}
+.l-A,.l-V{margin-left:-.05em;--r:.05em}
+.t-D{margin-left:-.086em;display:inline-block}
+
+figure{margin:0;position:relative}
+video,figure img{display:block;width:100%;height:100%;object-fit:cover;background:#1c1b17}
+.r169{aspect-ratio:16/9}.r239{aspect-ratio:2.39}.r45{aspect-ratio:4/5}
+/* legenda nominal no entalhe (02/12, B3): o canto do quadro abre para o fundo da página e a legenda entra ali */
+.plano figcaption{position:absolute;left:0;bottom:0;background:var(--campo);padding:8px 14px 0 0;font-size:13px;line-height:1.25;color:var(--claro)}
+.sangra figcaption{padding:9px 16px 0 var(--g)}
+/* vídeo que não toca sozinho (movimento reduzido ou autoplay bloqueado): triângulo no canto; um toque toca e pausa */
+figure noscript img{position:absolute;left:0;top:0}
+figure.manual video{cursor:pointer}
+figure.manual::before{content:"";position:absolute;z-index:1;top:12px;right:12px;border-left:14px solid var(--claro);border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 0 4px rgba(0,0,0,.8));pointer-events:none}
+figure.manual.toca::before,.topo figure.manual::before{display:none}
+
+/* topo frio: imagem cheia, nome em cima */
+.topo{position:relative;height:100vh;height:100svh;min-height:560px;max-height:1300px;overflow:hidden}
+.topo figure{position:absolute;inset:0}
+.topo video{object-position:58% 50%}
+.topo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(16,15,12,.88) 0%,rgba(16,15,12,.35) 30%,rgba(16,15,12,0) 50%),
+             linear-gradient(180deg,rgba(16,15,12,.6) 0%,rgba(16,15,12,0) 18%)}
+.canto{position:absolute;z-index:2;top:clamp(14px,3vh,30px);left:var(--g);right:var(--g);display:flex;justify-content:space-between;align-items:center}
+.canto b{font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:13px;letter-spacing:.02em}
+.lingua{font-size:15px;letter-spacing:.02em}
+.lingua button{font:inherit;color:var(--apagado);background:none;border:0;padding:13px 12px;margin:-7px -10px;cursor:pointer}   /* 44 px de toque, o desenho não muda */
+.canto .dir{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
+.canto .ir{font-size:15px;letter-spacing:.02em;color:var(--claro);text-decoration:none;padding:13px 8px;margin:-13px -8px}
+.canto .ir:hover{color:var(--amarelo)}
+.lingua button[aria-pressed=true]{color:var(--claro);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.queima{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(28px,6vh,64px)}
+.queima h1{font-size:min(clamp(44px,7.4vw,140px),calc((100vw - 2*var(--g))/6.5))}
+.queima h1 span{display:block}
+.queima p{margin-top:.7em;font-size:clamp(17px,1.35vw,24px);line-height:1.38;max-width:29em;text-wrap:pretty}
+.topo .legenda{position:absolute;z-index:2;right:var(--g);bottom:clamp(28px,6vh,64px);font-size:13px;color:var(--apagado)}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+
+/* cartela: palavra grande, sozinha na tela */
+.cartela{container-type:inline-size;min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:center;padding:var(--ar) var(--g)}
+.cartela h2{font-size:0;line-height:0}
+.cartela h2>span{display:block;font-size:min(calc(100cqi / var(--k)),var(--max,200px));line-height:.92}
+.cartela h2 .q2{display:block;margin-left:calc(-.024em + .055em)}  /* T de TRABALHO sob o C de COMO */
+.abre{margin-top:clamp(20px,2.4vw,36px);max-width:31em;font-size:clamp(17px,1.4vw,24px);text-wrap:pretty}
+/* fio amarelo sob a palavra, na largura da tinta (--k), começando na tinta (--r) */
+.cartela h2>span{position:relative;padding-bottom:calc(.28em + clamp(4px,.5vw,8px))}
+.cartela h2>span::after{content:"";position:absolute;left:var(--r,0);bottom:0;height:clamp(4px,.5vw,8px);
+  width:calc(var(--k) * 1em - .1em);background:var(--amarelo);transform-origin:left}
+/* (30/11, escolha do Beto) Transição A, "Faixa de pintura", das referências GT: ao chegar na cartela, a borda em diagonal
+   com amarelo, claro e vermelho (campo entre eles) cruza a tela como um carro colado na lente; a palavra nasce atrás da
+   faixa vermelha, depois o fio e o texto. Toca uma vez, sem mexer na rolagem. Só com JS (html.gt-a) e sem
+   "reduzir movimento"; sem isso fica o corte seco (tudo parado). A ficha nunca some. */
+@property --t{syntax:"<length>";inherits:true;initial-value:-9999px}
+.limpa{display:none}
+.gt-a .cartela.faixa{position:relative;z-index:1;--t:-9999px}
+.gt-a .cartela.faixa h2{position:relative}
+.gt-a .limpa{display:block;position:absolute;right:100%;top:50%;height:160vh;margin-top:-70vh;width:20vw;pointer-events:none;z-index:3;
+  transform:translateX(var(--t)) skewX(-18deg);
+  background:linear-gradient(to left,var(--amarelo) 0 9vw,transparent 9vw 10.4vw,var(--claro) 10.4vw 12vw,
+    transparent 12vw 13.4vw,var(--vermelho) 13.4vw 18vw,transparent 18vw)}
+/* a palavra se revela no meio da faixa vermelha, seguindo a diagonal (tan 18° = .325; --lin = linhas da palavra) */
+.gt-a .cartela.faixa:not(.feita) h2>span{clip-path:polygon(
+  -1em -.4em,
+  calc(var(--t) - 15.5vw + (.46em * var(--lin,1) + .4em) * .325) -.4em,
+  calc(var(--t) - 15.5vw - (.46em * var(--lin,1) + .6em) * .325) calc(100% + .6em),
+  -1em calc(100% + .6em))}
+.gt-a .cartela.faixa h2>span::after{transform:scaleX(0)}
+.gt-a .cartela.faixa:not(.vai) .abre{opacity:0}
+.gt-a .cartela.faixa.vai{animation:passa 1.1s cubic-bezier(.7,0,.25,1) both}
+.gt-a .cartela.faixa.vai h2>span::after{animation:fio .6s cubic-bezier(.2,.7,.2,1) 1s forwards}
+.gt-a .cartela.faixa.vai .abre{animation:aparece .5s ease-out 1.25s both}
+@keyframes passa{from{--t:calc(-30vw - 60vh)}to{--t:calc(150vw + 60vh)}}
+@keyframes fio{to{transform:scaleX(1)}}
+.ficha{margin-top:clamp(28px,3vw,44px);border-collapse:collapse;font-size:15px;max-width:44em;width:100%}
+.ficha th,.ficha td{text-align:left;vertical-align:top;padding:9px 0;border-top:2px solid var(--fio)}
+.ficha th{width:9em;font-weight:400;color:var(--apagado);padding-right:16px}
+
+/* Veículos: três blocos sem título (detalhe, boxes, camera car); um plano cheio abre cada bloco */
+.bloco + .bloco{margin-top:var(--ar)}
+.cheio{height:100vh;height:100svh;max-height:1300px}
+.recuo{padding:var(--ar) var(--g)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px);padding:0 var(--g)}
+.dupla + .dupla{margin-top:clamp(8px,1vw,16px)}
+
+/* Gente */
+#b-duelo{margin-top:var(--ar)}#b-duelo .recuo{padding-top:clamp(8px,1vw,16px);padding-bottom:0}
+.retratos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,16px);padding:0 var(--g)}
+.nota{margin-top:16px;padding:0 var(--g);font-size:14px;color:var(--apagado);max-width:calc(46em + 2*var(--g))}
+
+/* Publicidade: hero em loop mudo + ficha por filme, alternando o lado */
+.filme{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px);padding:0 var(--g);align-items:end}
+.filme + .filme{margin-top:var(--ar)}
+.filme figure{grid-column:1/9}
+.filme .cred{grid-column:9/13}
+.filme.dir figure{grid-column:5/13;grid-row:1}
+.filme.dir .cred{grid-column:1/5;grid-row:1}
+.filme.vert figure{grid-column:1/5}
+.filme.vert .cred{grid-column:5/11}
+.filme.sem .cred{grid-column:1/8;padding-top:14px;border-top:2px solid var(--fio)}
+.cred h3{font-weight:600;font-stretch:112%;font-size:clamp(24px,2.3vw,40px);line-height:1.05;text-wrap:balance}
+.cred h3 small{display:block;margin-top:6px;font-weight:400;font-stretch:100%;font-size:15px;color:var(--apagado)}
+.cred p{margin-top:12px;font-size:clamp(15px,1.1vw,18px);text-wrap:pretty}
+.cred .ver{display:inline-block;padding:11px 0;margin:-3px 0 -11px}
+.cred .sem{display:block;margin-top:8px;color:var(--apagado);font-size:15px}
+
+/* Como trabalho: as imagens em cima, o título do projeto embaixo */
+.par{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px);padding:0 var(--g)}
+.par + .par{margin-top:var(--ar)}
+.par figure img{aspect-ratio:16/9;height:auto}
+.par figcaption{margin-top:8px;font-size:14px;color:var(--apagado)}
+.par p{grid-column:1/-1;font-size:clamp(16px,1.2vw,20px);font-weight:600;margin-top:2px}
+.como-nota{margin-top:var(--ar)}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px);padding:0 var(--g);margin-top:var(--ar)}
+.fm video,.fm img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.fm figcaption{margin-top:8px;font-size:14px;color:var(--apagado)}
+.fm-pe{grid-column:1/-1;margin-top:8px}
+.fm-t{font-size:clamp(16px,1.2vw,20px);font-weight:600}
+.fm-x{max-width:34em;margin-top:8px;font-size:clamp(15px,1.05vw,17px);text-wrap:pretty}
+.fm-x a{color:var(--claro)}
+/* (03/12) Projeto RC: duas fileiras de loops; a legenda de cima não encosta na fileira de baixo */
+.fm.rc{row-gap:clamp(20px,2.2vw,32px)}
+.fm.rc .fm-pe{margin-top:0}
+
+
+/* fecho (02/12, D1): proposta e contato num campo amarelo, uma vez só na página, com letra escura (ΔL* 86).
+   A faixa de pintura cruza e deixa a tela pintada (--cy e --alt vêm do JS). O e-mail é a linha grande, com botão de copiar;
+   no celular quebra antes do @, alinhado pela tinta (recuos medidos: r .068em, @ .056em). */
+.fecho{position:relative;z-index:1;color:var(--campo);margin-top:var(--ar);min-height:100vh;min-height:100svh;padding-top:clamp(64px,9vh,140px);padding-bottom:clamp(64px,9vh,140px)}
+.fecho::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--amarelo)}
+.fecho h2{color:var(--campo)}
+.fecho h2>span::after{background:var(--campo)}
+.fecho a{color:var(--campo);text-decoration-color:var(--campo)}
+.fecho a:hover{color:#6b6627}
+.fecho ::selection{background:var(--campo);color:var(--amarelo)}
+.fecho :focus-visible{outline-color:var(--campo)}
+.email{margin-top:clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.email a{margin-left:-.073em;font-weight:600;font-stretch:112%;font-size:min(calc((100vw - 2*var(--g))/18.26),60px);line-height:1.15;text-decoration-thickness:max(2px,.055em);text-underline-offset:.16em}
+.copia{font:inherit;font-size:15px;line-height:1;color:inherit;background:none;border:2px solid currentColor;padding:0 16px;min-height:44px;cursor:pointer}
+.copia .c1,.copia.ok .c0{display:none}.copia.ok .c1{display:inline}
+.lista{margin-top:clamp(28px,3vw,44px);border-collapse:collapse;width:100%;max-width:44em}
+.lista th,.lista td{text-align:left;vertical-align:top;padding:12px 0;border-top:2px solid #a49c38;font-size:clamp(15px,1.1vw,18px);transition:color .3s,border-color .3s}
+.lista th{width:9em;font-weight:400;color:#6b6627;padding-right:16px}
+.gt-a .fecho:not(.feita)::before{clip-path:polygon(0 0,calc(var(--g) + var(--t) - 4.5vw + .325*(var(--cy,300px) + 10vh)) 0,calc(var(--g) + var(--t) - 4.5vw - .325*(var(--alt,900px) - var(--cy,300px) - 10vh)) 100%,0 100%)}
+.gt-a .fecho:not(.feita) .lista th{color:var(--campo)}
+.gt-a .fecho:not(.feita) .lista th,.gt-a .fecho:not(.feita) .lista td{border-top-color:var(--campo)}
+
+/* orientação (02/12, A1): a página como uma volta em cinco setores. Um fio de 4 px no alto mostra a seção e quanto falta;
+   a barra com as seções só aparece quando se rola para cima. Só com JS (html.nav). */
+.setores,.barra{display:none}
+.nav .setores{display:flex;position:fixed;z-index:21;top:0;left:0;right:0;height:4px;gap:4px;background:var(--campo);opacity:0;transition:opacity .25s;pointer-events:none}
+.nav .setores.on{opacity:1}
+.setores i{flex:1 1 0;min-width:12px;background:#57534a;position:relative;overflow:hidden}
+.setores i::after{content:"";position:absolute;inset:0;background:var(--amarelo);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.nav .barra{display:flex;position:fixed;z-index:20;top:0;left:0;right:0;height:56px;padding:4px var(--g) 0;align-items:center;justify-content:space-between;gap:24px;background:var(--campo);transform:translateY(-101%);transition:transform .26s cubic-bezier(.2,.7,.2,1)}
+.nav .barra.on,.nav .barra:focus-within{transform:none}
+.barra .b-nome{font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:13px;letter-spacing:.02em;color:var(--claro);text-decoration:none;white-space:nowrap}
+.barra ul{display:flex;list-style:none;gap:clamp(18px,2.6vw,40px);margin-left:auto}
+.barra a.s{display:block;font-size:15px;color:var(--apagado);text-decoration:none;padding:14px 0;white-space:nowrap}
+.barra a.s:hover{color:var(--claro)}
+.barra a.s[aria-current]{color:var(--claro);text-decoration:underline;text-decoration-color:var(--amarelo);text-underline-offset:6px;text-decoration-thickness:2px}
+.barra .lingua{margin-left:clamp(18px,2.6vw,40px);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.barra,.setores{transition:none!important}}
+
+footer{padding:clamp(48px,8vh,96px) var(--g) 40px;font-size:13px;color:var(--apagado);max-width:calc(60em + 2*var(--g))}
+
+@media (max-width:900px){
+  .filme figure,.filme.dir figure,.filme.vert figure{grid-column:1/-1;grid-row:auto}
+  .filme .cred,.filme.dir .cred,.filme.vert .cred,.filme.sem .cred{grid-column:1/-1;grid-row:auto;text-align:left}
+  .filme.vert figure{grid-column:1/10}
+  .retratos{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .cheio{height:auto;aspect-ratio:4/5}
+  #assinatura{aspect-ratio:16/9}
+  .dupla,.par{grid-template-columns:1fr}
+  .fm{grid-template-columns:1fr}
+  .topo{min-height:620px}
+  .topo video{object-position:30% 50%}
+  .topo::after{background:linear-gradient(0deg,rgba(16,15,12,.92) 0%,rgba(16,15,12,.5) 34%,rgba(16,15,12,0) 56%),linear-gradient(180deg,rgba(16,15,12,.6) 0%,rgba(16,15,12,0) 16%)}
+  .queima{bottom:56px}
+  .queima p{font-size:17px}
+  .topo .legenda{left:var(--g);right:auto;bottom:22px}
+  .ficha th,.lista th{width:6.5em}
+  .queima h1{font-size:calc((100vw - 2*var(--g))/6.338)}   /* (02/12, C1) o nome na coluna inteira: ROBERTO tem 6,338 em de tinta */
+  .email a{font-size:min(calc((100vw - 2*var(--g))/10.073),60px)}
+  .email a span{display:block}
+  .email .e2{margin-left:.012em}
+  .nav .barra{height:52px}
+  .barra .b-nome,.barra .lingua{display:none}
+  .barra ul{width:100%;margin:0;justify-content:space-between;gap:0}
+  .barra a.s{font-size:14px;padding:13px 0}
+}
+@media (max-width:359px){.barra a.s{font-size:12.5px}}
+/* celular deitado: o nome inteiro na primeira tela */
+@media (max-height:560px) and (orientation:landscape){
+  .topo{min-height:300px}
+  .queima{bottom:22px}
+  .queima h1{font-size:min(clamp(44px,7.4vw,140px),calc((100vw - 2*var(--g))/6.5),17vh)}
+  .queima p{font-size:15px;margin-top:.5em}
+  .topo .legenda{left:auto;right:var(--g);bottom:22px}
+}
+/* (02/12) o nome do topo embaixo à direita, como no cartão do link, só no asfalto. As duas linhas encostam pela direita,
+   pela tinta medida no pixel: a curva do O toca a margem e a haste do N fica 3% do corpo para dentro (redonda sobre reta).
+   Tamanho do cartão: 10,5% da altura da tela. A frase segue embaixo à esquerda, com a legenda do plano sob ela,
+   e a legenda assenta na linha de base do nome (.134 e .4495 são a linha de base do nome e da legenda dentro da caixa). */
+.queima h1{text-align:right}
+.queima h1 .l-R{margin-right:-.053em}
+.queima h1 .l-C{margin-right:-.0545em}
+.topo .legenda{text-indent:-.086em}   /* o I de Interlagos encosta a tinta na margem, como o D da frase */
+@media (min-width:701px){
+  .topo{--n:min(clamp(44px,7.4vw,140px),calc((100vw - 2*var(--g))/6.5),max(48px,10.5vh));--b:clamp(28px,6vh,64px)}
+  .queima{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;gap:clamp(24px,4vw,64px);bottom:var(--b)}
+  .queima h1{flex:none;font-size:var(--n)}
+  .queima p{flex:0 1 29em;margin:0 0 calc(var(--n)*.134 + 1.31em)}
+  .topo .legenda{left:var(--g);right:auto;bottom:calc(var(--b) + var(--n)*.134 - .4495em)}
+}
+/* monitor grande: o texto acompanha a imagem */
+@media (min-width:2200px){
+  .queima p,.abre{font-size:28px}
+  .ficha{font-size:18px}
+  .lista th,.lista td,.cred p{font-size:20px}
+  .plano figcaption,.topo .legenda{font-size:15px}
+  .cred h3 small,.par figcaption,.fm figcaption,.nota,.barra a.s,.lingua,.canto .ir{font-size:17px}
+  .cartela h2>span{--max:260px}
+  footer{font-size:15px}
+}
+/*papel*/
+/* impressão e "salvar como PDF" pelo navegador: papel branco, letra escura, sem menu nem tela inteira */
+@media print{
+  :root{--campo:#fff;--claro:#111;--apagado:#555;--amarelo:#111;--fio:#bbb}
+  html,body{background:#fff}
+  .setores,.barra,.lingua,.ir,.copia,.limpa,figure.manual::before{display:none!important}
+  .topo{height:auto;min-height:0;max-height:none;overflow:visible}
+  .topo figure{position:static;aspect-ratio:16/9}
+  .topo::after{display:none}
+  .canto,.queima,.topo .legenda{position:static;padding:10px var(--g) 0}
+  .queima{display:block}
+  .queima h1{text-align:left}
+  .queima h1 .l-R,.queima h1 .l-C{margin-right:0}
+  .queima p{margin:.7em 0 0}
+  .cartela{min-height:0;padding:36px var(--g) 12px}
+  .cartela h2>span{clip-path:none!important}
+  .cartela h2>span::after,.abre{transform:none!important;opacity:1!important;animation:none!important}
+  .fecho{margin-top:36px;color:#111;min-height:0;padding-top:24px;padding-bottom:24px}
+  .fecho h2,.fecho a{color:#111;text-decoration-color:#111}
+  .fecho h2>span::after{background:#111}
+  .fecho::before{display:none}
+  .lista th{color:#555!important}
+  .lista th,.lista td{border-top-color:#bbb!important}
+  .cheio{height:auto;max-height:none;aspect-ratio:16/9}
+  .recuo{padding:16px var(--g)}
+  .bloco + .bloco,.filme + .filme,.par + .par,.fm,.como-nota,#b-duelo{margin-top:24px}
+  figure,.filme,.par,.fm,tr,.cartela{break-inside:avoid}
+  .plano figcaption{background:#fff}
+  video,figure img{background:#eee}
+}
+/*fim-papel*/
+</style>
+</head>
+<body>
+<div class="folha">
+<div class="setores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<nav class="barra" aria-label="Seções">
+  <a class="b-nome" href="#topo" data-vai="topo">Roberto Caliman</a>
+  <ul>
+    <li><a class="s" href="#veiculos" data-vai="veiculos"><span lang="pt">Veículos</span><span lang="en">Vehicles</span></a></li>
+    <li><a class="s" href="#gente" data-vai="gente"><span lang="pt">Gente</span><span lang="en">People</span></a></li>
+    <li><a class="s" href="#publicidade" data-vai="publicidade"><span lang="pt">Publicidade</span><span lang="en">Advertising</span></a></li>
+    <li><a class="s" href="#como" data-vai="como"><span lang="pt">Como trabalho</span><span lang="en">How I work</span></a></li>
+    <li><a class="s" href="#contato" data-vai="contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a></li>
+  </ul>
+  <div class="lingua"><button data-l="pt" aria-pressed="true">PT</button> / <button data-l="en" aria-pressed="false">EN</button></div>
+</nav>
+
+<header class="topo" id="topo">
+  <figure><video muted loop playsinline preload="none" poster="v/topo.jpg" data-auto><source src="v/topo.mp4" type="video/mp4"></video></figure>
+  <div class="canto">
+    <b>El Amarillo</b>
+    <div class="dir"><a class="ir" href="#contato" data-vai="contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a><nav class="lingua" aria-label="Idioma / Language"><button data-l="pt" aria-pressed="true">PT</button> / <button data-l="en" aria-pressed="false">EN</button></nav></div>
+  </div>
+  <div class="queima">
+    <h1 class="chave"><span class="l-R">Roberto</span><span class="l-C">Caliman</span></h1>
+    <p lang="pt"><span class="t-D">D</span>iretor de cena e diretor de fotografia, São&nbsp;Paulo. Imagem de carro para a Stock&nbsp;Car Brasil, 2017 e&nbsp;2018.</p>
+    <p lang="en"><span class="t-D">D</span>irector and director of photography, São&nbsp;Paulo. Car imagery for Stock&nbsp;Car Brasil, 2017 and&nbsp;2018.</p>
+  </div>
+  <p class="legenda">Interlagos, 2017</p>
+</header>
+
+<main>
+
+<!-- VEÍCULOS -->
+<section class="cartela faixa" id="veiculos">
+  <h2 class="chave"><span lang="pt" class="l-V" style="--k:6.75">Veículos</span><span lang="en" class="l-V" style="--k:6.62">Vehicles</span></h2>
+  <p class="abre" lang="pt">Filmei duas temporadas de conteúdo oficial da Stock&nbsp;Car Brasil, pela GMD: carro parado e em movimento, boxes, camera car e detalhe de máquina, no ritmo do calendário de corridas. Tudo o que toca nesta parte é captação minha, sem som.</p>
+  <p class="abre" lang="en">I shot two seasons of official content for Stock&nbsp;Car Brasil, Brazil's top touring car series, produced with GMD: cars at rest and in motion, pit lane, camera car and machine detail, on the race calendar. Everything playing in this part is my own footage, without sound.</p>
+  <table class="ficha">
+    <tr><th><span lang="pt">Função</span><span lang="en">Role</span></th><td><span lang="pt">Direção de fotografia em 2017; direção de cena e direção de fotografia em 2018</span><span lang="en">Director of photography in 2017; director and DP in 2018</span></td></tr>
+    <tr><th><span lang="pt">Formato</span><span lang="en">Format</span></th><td><span lang="pt">4K 24p; HD 120p para o slow</span><span lang="en">4K 24p; HD 120p for slow motion</span></td></tr>
+    <tr><th><span lang="pt">Volume</span><span lang="en">Output</span></th><td><span lang="pt">114 vídeos no canal oficial, mais de 4 milhões de views</span><span lang="en">114 videos on the official channel, over 4 million views</span></td></tr>
+  </table>
+</section>
+
+<!-- Detalhes -->
+<div class="bloco" id="b-detalhe">
+  <div class="recuo"><figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/ve-B-seq.jpg" data-auto><source src="v/ve-B-seq-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/ve-B-seq-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/ve-B-seq.mp4" type="video/mp4"></video><noscript><img src="v/ve-B-seq.jpg" alt=""></noscript><figcaption>Velopark, 2018</figcaption></figure></div>
+  <div class="dupla">
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/ve-V.jpg" data-auto><source src="v/ve-V.mp4" type="video/mp4"></video><noscript><img src="v/ve-V.jpg" alt=""></noscript><figcaption>Velo Città, 2017</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-016.jpg" data-auto><source src="v/t18-016.mp4" type="video/mp4"></video><noscript><img src="v/t18-016.jpg" alt=""></noscript><figcaption>2018</figcaption></figure>
+  </div>
+  <div class="dupla">
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/cv-det.jpg" data-auto><source src="v/cv-det.mp4" type="video/mp4"></video><noscript><img src="v/cv-det.jpg" alt=""></noscript><figcaption>Curvelo, 2017</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/ve-H.jpg" data-auto><source src="v/ve-H.mp4" type="video/mp4"></video><noscript><img src="v/ve-H.jpg" alt=""></noscript><figcaption><span lang="pt">Chuva, Velopark, 2018</span><span lang="en">Rain, Velopark, 2018</span></figcaption></figure>
+  </div>
+</div>
+
+<!-- Boxes e pit stop -->
+<div class="bloco" id="b-boxes">
+  <figure class="plano sangra r239"><video muted loop playsinline preload="none" data-poster="v/cx-pit.jpg" data-auto><source src="v/cx-pit-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/cx-pit.mp4" type="video/mp4"></video><noscript><img src="v/cx-pit.jpg" alt=""></noscript><figcaption>Pit stop, Cascavel, 2018</figcaption></figure>
+  <div class="recuo"><figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/f17.jpg" data-auto><source src="v/f17-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/f17.mp4" type="video/mp4"></video><noscript><img src="v/f17.jpg" alt=""></noscript><figcaption><span lang="pt">Saída de boxes em slow, 2017</span><span lang="en">Pit exit in slow motion, 2017</span></figcaption></figure></div>
+  <div class="dupla">
+    <figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/f19-seq.jpg" data-auto><source src="v/f19-seq.mp4" type="video/mp4"></video><noscript><img src="v/f19-seq.jpg" alt=""></noscript><figcaption>Pit stop, Goiânia, 2017</figcaption></figure>
+    <figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/ve-AF.jpg" data-auto style="object-position:50% 100%"><source src="v/ve-AF.mp4" type="video/mp4"></video><noscript><img src="v/ve-AF.jpg" alt=""></noscript><figcaption>Velo Città, 2018</figcaption></figure>
+  </div>
+  <div class="dupla">
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/ve-I.jpg" data-auto><source src="v/ve-I.mp4" type="video/mp4"></video><noscript><img src="v/ve-I.jpg" alt=""></noscript><figcaption><span lang="pt">Boxes na chuva, Velopark, 2018</span><span lang="en">Pit lane in the rain, Velopark, 2018</span></figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-004s.jpg" data-auto><source src="v/t18-004s.mp4" type="video/mp4"></video><noscript><img src="v/t18-004s.jpg" alt=""></noscript><figcaption>2018</figcaption></figure>
+  </div>
+</div>
+
+<!-- Camera car -->
+<div class="bloco" id="b-cameracar">
+  <figure class="plano sangra cheio"><video muted loop playsinline preload="none" data-poster="v/g17c-10.jpg" data-auto><source src="v/g17c-10-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/g17c-10-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/g17c-10.mp4" type="video/mp4"></video><noscript><img src="v/g17c-10.jpg" alt=""></noscript><figcaption>Camera car, Goiânia, 2017</figcaption></figure>
+  <div class="recuo"><figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/cx-31s.jpg" data-auto><source src="v/cx-31s-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/cx-31s.mp4" type="video/mp4"></video><noscript><img src="v/cx-31s.jpg" alt=""></noscript><figcaption>Cascavel, 2018</figcaption></figure></div>
+  <div class="dupla">
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/mb-12.jpg" data-auto><source src="v/mb-12.mp4" type="video/mp4"></video><noscript><img src="v/mb-12.jpg" alt=""></noscript><figcaption>Goiânia, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/cp-32.jpg" data-auto><source src="v/cp-32.mp4" type="video/mp4"></video><noscript><img src="v/cp-32.jpg" alt=""></noscript><figcaption>Cascavel, 2018</figcaption></figure>
+  </div>
+  <div class="dupla">
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-154.jpg" data-auto><source src="v/t18-154.mp4" type="video/mp4"></video><noscript><img src="v/t18-154.jpg" alt=""></noscript><figcaption><span lang="pt">Safety car ao pôr do sol, 2018</span><span lang="en">Safety car at sunset, 2018</span></figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-031.jpg" data-auto><source src="v/t18-031.mp4" type="video/mp4"></video><noscript><img src="v/t18-031.jpg" alt=""></noscript><figcaption>2018</figcaption></figure>
+  </div>
+  <div class="dupla">
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/i18-cc.jpg" data-auto><source src="v/i18-cc.mp4" type="video/mp4"></video><noscript><img src="v/i18-cc.jpg" alt=""></noscript><figcaption>Interlagos, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/i18-chuva.jpg" data-auto><source src="v/i18-chuva.mp4" type="video/mp4"></video><noscript><img src="v/i18-chuva.jpg" alt=""></noscript><figcaption>Interlagos, 2018</figcaption></figure>
+  </div>
+  <figure class="plano sangra cheio" id="assinatura" style="margin-top:var(--ar)"><video muted loop playsinline preload="none" data-poster="v/cv-assinatura.jpg" data-auto><source src="v/cv-assinatura-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/cv-assinatura-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/cv-assinatura.mp4" type="video/mp4"></video><noscript><img src="v/cv-assinatura.jpg" alt=""></noscript><figcaption><span lang="pt">Assinatura, Curvelo, 2017</span><span lang="en">End tag, Curvelo, 2017</span></figcaption></figure>
+</div>
+
+<!-- GENTE -->
+<section class="cartela faixa" id="gente">
+  <h2 class="chave"><span lang="pt" class="l-G" style="--k:4.65">Gente</span><span lang="en" class="l-P" style="--k:5.3">People</span></h2>
+  <p class="abre" lang="pt">Carro tem piloto, equipe e torcida. Filmei a comemoração na chegada e fiz os retratos entre uma sessão e outra, com poucos minutos de cada piloto. Para a final de 2018, dirigi e fotografei o teaser do duelo entre Fraga e Serra. Na publicidade, dirijo criadores de conteúdo e elenco.</p>
+  <p class="abre" lang="en">Cars come with drivers, crews and fans. I shot the celebrations at the finish and made the portraits between sessions, with a few minutes from each driver. For the 2018 final, I directed and shot the teaser for the title duel between Fraga and Serra. In advertising, I direct content creators and cast.</p>
+</section>
+<!-- Comemoração: planos 1 a 6 (sequência) e 13 de pranchas/gente/comemoracoes.jpg -->
+<div class="bloco" id="b-comemora">
+  <figure class="plano sangra cheio"><video muted loop playsinline preload="none" data-poster="v/gente-comemora.jpg" data-auto><source src="v/gente-comemora-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/gente-comemora-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/gente-comemora.mp4" type="video/mp4"></video><noscript><img src="v/gente-comemora.jpg" alt=""></noscript><figcaption><span lang="pt">Chegada, Interlagos, 2017</span><span lang="en">Finish, Interlagos, 2017</span></figcaption></figure>
+  <div class="recuo"><figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/gente-goiania.jpg" data-auto><source src="v/gente-goiania-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/gente-goiania-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/gente-goiania.mp4" type="video/mp4"></video><noscript><img src="v/gente-goiania.jpg" alt=""></noscript><figcaption>Goiânia, 2017</figcaption></figure></div>
+</div>
+<div class="retratos" id="retratos">
+  <figure class="r45"><video muted loop playsinline preload="none" data-poster="v/r26s.jpg" data-auto><source src="v/r26s.mp4" type="video/mp4"></video><noscript><img src="v/r26s.jpg" alt=""></noscript></figure>
+  <figure class="r45"><img src="img/r28.jpg" alt="" loading="lazy"></figure>
+  <figure class="r45"><img src="img/r27.jpg" alt="" loading="lazy"></figure>
+  <figure class="r45"><video muted loop playsinline preload="none" data-poster="v/r24s.jpg" data-auto><source src="v/r24s.mp4" type="video/mp4"></video><noscript><img src="v/r24s.jpg" alt=""></noscript></figure>
+</div>
+<p class="nota"><span lang="pt">Pilotos da Stock Car, 2017 e 2018.</span><span lang="en">Stock Car drivers, 2017 and 2018.</span></p>
+<!-- Fraga x Serra: teaser da Hero Super Final 2018 (letras F, B e O de pranchas/superfinal18/candidatos-gente.jpg; cortes em ferramentas/superfinal-loops.py) -->
+<div class="bloco" id="b-duelo">
+  <div class="dupla">
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/sf-fraga.jpg" data-auto data-par="duelo"><source src="v/sf-fraga.mp4" type="video/mp4"></video><noscript><img src="v/sf-fraga.jpg" alt=""></noscript><figcaption>Felipe Fraga, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/sf-serra.jpg" data-auto data-par="duelo"><source src="v/sf-serra.mp4" type="video/mp4"></video><noscript><img src="v/sf-serra.jpg" alt=""></noscript><figcaption>Daniel Serra, 2018</figcaption></figure>
+  </div>
+  <div class="recuo"><figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/gente-vitoria.jpg" data-auto><source src="v/gente-vitoria-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/gente-vitoria-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/gente-vitoria.mp4" type="video/mp4"></video><noscript><img src="v/gente-vitoria.jpg" alt=""></noscript><figcaption><span lang="pt">Vitória, 2017 e 2018</span><span lang="en">Victory, 2017 and 2018</span></figcaption></figure></div>
+</div>
+
+<!-- PUBLICIDADE -->
+<section class="cartela faixa" id="publicidade">
+  <h2 class="chave"><span lang="pt" class="l-P" style="--k:8.95">Publicidade</span><span lang="en" class="l-A" style="--k:9.13">Advertising</span></h2>
+  <p class="abre" lang="pt">Dirijo pela El Amarillo, minha produtora em São Paulo, e pela Cosme Filmes. Os trechos abaixo são dos filmes, sem som.</p>
+  <p class="abre" lang="en">I direct through El Amarillo, my own production company in São Paulo, and through Cosme Filmes. The clips below come from the films, without sound.</p>
+</section>
+<div id="filmes">
+  <article class="filme">
+    <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-mikes.jpg" data-auto><source src="v/pub-mikes.mp4" type="video/mp4"></video><noscript><img src="v/pub-mikes.jpg" alt=""></noscript></figure>
+    <div class="cred"><h3>Onde tem cerveja, pode ter Mike's<small>Ambev, Draftline</small></h3>
+      <p><span lang="pt">Filme da campanha Mike's In a Beer World, da FCB New York. Produção de filme, OOH e GIFs. A campanha ganhou Leão de Prata em Cannes 2022, duas Pratas e um Bronze no Clio 2023.</span><span lang="en">Film from the Mike's In a Beer World campaign, by FCB New York. Film, OOH and GIF production. The campaign won a Silver Lion at Cannes 2022, two Silver and one Bronze at the 2023 Clio Awards.</span><br><a class="ver" href="https://www.lovethework.com/work-awards/campaigns/mikes-in-a-beer-world-767832" target="_blank" rel="noopener"><span lang="pt">Ver no Cannes Lions</span><span lang="en">See it at Cannes Lions</span></a></p></div>
+  </article>
+  <article class="filme dir">
+    <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-disney.jpg" data-auto><source src="v/pub-disney.mp4" type="video/mp4"></video><noscript><img src="v/pub-disney.jpg" alt=""></noscript></figure>
+    <div class="cred"><h3>Mansão Disney+<small>Disney+ Brasil</small></h3>
+      <p><span lang="pt">Codireção. Dez criadores de conteúdo em duas diárias. O filme principal tem 2,3 milhões de views.</span><span lang="en">Co-direction. Ten content creators in two shoot days. The main film has 2.3 million views.</span><br><a class="ver" href="https://www.youtube.com/watch?v=0mn3KazB05M" target="_blank" rel="noopener"><span lang="pt">Assistir</span><span lang="en">Watch</span></a></p></div>
+  </article>
+  <article class="filme">
+    <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-percy.jpg" data-auto><source src="v/pub-percy.mp4" type="video/mp4"></video><noscript><img src="v/pub-percy.jpg" alt=""></noscript></figure>
+    <div class="cred"><h3><span lang="pt">Percy Jackson e os Olimpianos</span><span lang="en">Percy Jackson and the Olympians</span><small>Disney+</small></h3>
+      <p><span lang="pt">Codireção. 4,2 milhões de views.</span><span lang="en">Co-direction. 4.2 million views.</span><br><a class="ver" href="https://www.youtube.com/watch?v=X_CyzMxyGsQ" target="_blank" rel="noopener"><span lang="pt">Assistir</span><span lang="en">Watch</span></a></p></div>
+  </article>
+  <article class="filme vert" id="f-zootopia">
+    <figure class="r45"><video muted loop playsinline preload="none" data-poster="v/pub-zootopia.jpg" data-auto><source src="v/pub-zootopia.mp4" type="video/mp4"></video><noscript><img src="v/pub-zootopia.jpg" alt=""></noscript></figure>
+    <div class="cred"><h3>Zootopia 2<small>Disney</small></h3>
+      <p><span lang="pt">Codireção da campanha de lançamento com o elenco brasileiro de dublagem.</span><span lang="en">Co-direction of the launch campaign with the Brazilian voice cast.</span><br><a class="ver" href="https://www.youtube.com/watch?v=0mFMfBFcjCo" target="_blank" rel="noopener"><span lang="pt">Assistir</span><span lang="en">Watch</span></a></p></div>
+  </article>
+  <article class="filme dir">
+    <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-teyvat.jpg" data-auto><source src="v/pub-teyvat.mp4" type="video/mp4"></video><noscript><img src="v/pub-teyvat.jpg" alt=""></noscript></figure>
+    <div class="cred"><h3><span lang="pt">Viajantes de Teyvat</span><span lang="en">Teyvat Travelers</span><small>HoYoverse, Genshin Impact</small></h3>
+      <p><span lang="pt">Direção e fotografia dos 15 episódios. 3,8 milhões de views.</span><span lang="en">Direction and cinematography of all 15 episodes. 3.8 million views.</span><br><a class="ver" href="https://www.youtube.com/watch?v=hjeWVePC0KA" target="_blank" rel="noopener"><span lang="pt">Episódio 14</span><span lang="en">Episode 14</span></a></p></div>
+  </article>
+  <article class="filme">
+    <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-tocha.jpg" data-auto><source src="v/pub-tocha.mp4" type="video/mp4"></video><noscript><img src="v/pub-tocha.jpg" alt=""></noscript></figure>
+    <div class="cred"><h3>Abraçando o Brasil<small>Bradesco, Conspiração Filmes</small></h3>
+      <p><span lang="pt">Codireção de fotografia da websérie do revezamento da tocha olímpica Rio 2016. Quase 20 milhões de views.</span><span lang="en">Co-cinematographer on the Rio 2016 Olympic torch relay web series. Nearly 20 million views.</span><br><a class="ver" href="https://www.youtube.com/watch?v=zrRV_lJ6EPw" target="_blank" rel="noopener"><span lang="pt">Episódio 6</span><span lang="en">Episode 6</span></a></p></div>
+  </article>
+</div>
+
+<!-- COMO TRABALHO -->
+<section class="cartela faixa" id="como">
+  <h2 class="chave"><span lang="pt" class="l-C" style="--k:7.4;--lin:2">Como <span class="q2">trabalho</span></span><span lang="en" class="l-H" style="--k:8.4">How I work</span></h2>
+  <p class="abre" lang="pt">Antes da diária, monto o set em 3D, com câmera, lente e luz. A equipe chega sabendo o quadro, e o cliente aprova a imagem antes de gastar o set. Com carro, isso resolve cedo onde cai o reflexo na lataria.</p>
+  <p class="abre" lang="en">Before the shoot day, I build the set in 3D with camera, lens and light. The crew arrives knowing the frame, and the client signs off on the image before we spend a day on set. With cars, it settles early where reflections fall on the paint.</p>
+</section>
+<div class="par">
+  <figure><img src="img/xb_m_wide.jpg" alt="" loading="lazy"><figcaption>3D</figcaption></figure>
+  <figure><img src="img/xb_f_wide.jpg" alt="" loading="lazy"><figcaption><span lang="pt">Quadro final</span><span lang="en">Final frame</span></figcaption></figure>
+  <p>Xbox, CCXP 2023</p>
+</div>
+<div class="par">
+  <figure><img src="img/dy_gal1.jpg" alt="" loading="lazy"><figcaption>3D</figcaption></figure>
+  <figure><img src="img/dy_f_gal_wide.jpg" alt="" loading="lazy"><figcaption><span lang="pt">Quadro final</span><span lang="en">Final frame</span></figcaption></figure>
+  <p><span lang="pt">Disney, Ludmilla, “Pode Ser” (pré-produção)</span><span lang="en">Disney, Ludmilla, “Pode Ser” (pre-production)</span></p>
+</div>
+<!-- Filmmaker: jogo com IA (o Beto, 02/12) -->
+<div class="fm" id="filmmaker">
+  <figure><video muted loop playsinline preload="none" data-poster="v/fm-comando.jpg" data-auto><source src="v/fm-comando.mp4" type="video/mp4"></video><noscript><img src="v/fm-comando.jpg" alt=""></noscript><figcaption><span lang="pt">Comandando o camera car</span><span lang="en">Driving the camera car</span></figcaption></figure>
+  <figure><video muted loop playsinline preload="none" data-poster="v/fm-take.jpg" data-auto><source src="v/fm-take.mp4" type="video/mp4"></video><noscript><img src="v/fm-take.jpg" alt=""></noscript><figcaption><span lang="pt">O take, na diária</span><span lang="en">The take, in the dailies</span></figcaption></figure>
+  <div class="fm-pe">
+    <div class="fm-txt">
+      <p class="fm-t">Filmmaker, El&nbsp;Amarillo</p>
+      <p class="fm-x"><span lang="pt">Um jogo sobre as funções por trás da câmera: a equipe foi embora e você faz o trabalho dela, em nove minijogos numa ordem do dia. No do camera car, você dirige a picape com a grua, escolhe lente e altura, cumpre o shotlist contra a luz e vê o resultado na diária. Feito em quatro dias, com outro diretor, para o Epic AI MegaJam 2026, em Unreal Engine 5.9: eu dirijo e desenho, e a programação é feita com agentes de IA.</span><span lang="en">A game about the jobs behind the camera: the crew went home, so you do their work yourself, across nine short games on one call sheet. In the camera car one, you drive the pickup with the crane, pick lens and height, work through the shot list against the light and see the result in the dailies. Made in four days with another director for the Epic AI MegaJam 2026, in Unreal Engine 5.9: I direct and design, and AI agents do the programming.</span> <a href="https://el-amarillo.itch.io/filmmaker" target="_blank" rel="noopener"><span lang="pt">Jogar no itch.io</span><span lang="en">Play it on itch.io</span></a></p>
+    </div>
+  </div>
+</div>
+<!-- Projeto RC: a luz no Khepri e a Mesa de Anotação (o Beto, 03/12) -->
+<div class="fm rc" id="rc">
+  <figure><video muted loop playsinline preload="none" data-poster="v/rc-luz-progressao.jpg" data-auto><source src="v/rc-luz-progressao.mp4" type="video/mp4"></video><noscript><img src="v/rc-luz-progressao.jpg" alt=""></noscript><figcaption><span lang="pt">A luz, do set aceso ao quadro final</span><span lang="en">The light, from the lit set to the final frame</span></figcaption></figure>
+  <figure><video muted loop playsinline preload="none" data-poster="v/rc-khepri.jpg" data-auto><source src="v/rc-khepri.mp4" type="video/mp4"></video><noscript><img src="v/rc-khepri.jpg" alt=""></noscript><figcaption><span lang="pt">Blender à esquerda, Khepri à direita</span><span lang="en">Blender on the left, Khepri on the right</span></figcaption></figure>
+  <figure><video muted loop playsinline preload="none" data-poster="v/rc-mesa-parabrisa.jpg" data-auto><source src="v/rc-mesa-parabrisa.mp4" type="video/mp4"></video><noscript><img src="v/rc-mesa-parabrisa.jpg" alt=""></noscript><figcaption><span lang="pt">Para-brisa: antes, meu risco, depois</span><span lang="en">Windscreen: before, my markup, after</span></figcaption></figure>
+  <figure><video muted loop playsinline preload="none" data-poster="v/rc-mesa-rodas.jpg" data-auto><source src="v/rc-mesa-rodas.mp4" type="video/mp4"></video><noscript><img src="v/rc-mesa-rodas.jpg" alt=""></noscript><figcaption><span lang="pt">Rodas: antes, meu risco, a proposta</span><span lang="en">Wheels: before, my markup, the proposal</span></figcaption></figure>
+  <div class="fm-pe">
+    <div class="fm-txt">
+      <p class="fm-t">Projeto RC, El&nbsp;Amarillo</p>
+      <p class="fm-x"><span lang="pt">Um GT elétrico em 3D, do desenho à luz. O carro é modelado no Blender com agentes de IA, e eu dirijo o desenho riscando por cima de cada render: o risco vira a versão seguinte. A luz é minha, feita no Khepri, o aplicativo que desenvolvo para iluminar cena 3D como se ilumina um set: key, fill e contra, cada uma com posição, altura e cor.</span><span lang="en">An electric GT in 3D, from design to light. The car is modelled in Blender with AI agents, and I direct the design by drawing over each render: the markup becomes the next version. The lighting is mine, done in Khepri, the app I am developing to light a 3D scene the way you light a set: key, fill and back light, each with its own position, height and colour.</span></p>
+    </div>
+  </div>
+</div>
+<p class="nota como-nota"><span lang="pt">Câmeras: todos os principais modelos ARRI, Sony, RED, Blackmagic, Panasonic e Canon; película 35 mm e 16 mm. Blender e Unreal Engine. Na pós, montagem e cor no DaVinci Resolve. Dei aula de iluminação no Senac de 2011 a 2015.</span><span lang="en">Cameras: all the main ARRI, Sony, RED, Blackmagic, Panasonic and Canon models; 35 mm and 16 mm film. Blender and Unreal Engine. In post, editing and grading in DaVinci Resolve. I taught lighting at Senac from 2011 to 2015.</span></p>
+
+<!-- FECHO: proposta + contato, sem citar a marca (o Beto, 30/11: fecho neutro) -->
+<section class="cartela fecho faixa" id="contato">
+  <h2 class="chave"><span lang="pt" class="l-C" style="--k:6.65">Contato</span><span lang="en" class="l-C" style="--k:6.58">Contact</span></h2>
+  <p class="abre" lang="pt">Quero pensar com vocês a imagem dos seus carros: dirigir os filmes e produzi-los pela El&nbsp;Amarillo. Base em Indaiatuba, perto de Campinas e a 1h30 de São&nbsp;Paulo, com disponibilidade para as duas cidades.</p>
+  <p class="abre" lang="en">I would like to think through the image of your cars with you: directing the films and producing them through El&nbsp;Amarillo. Based in Indaiatuba, near Campinas and an hour and a half from São&nbsp;Paulo, available for both cities.</p>
+  <p class="email"><a href="mailto:roberto.caliman@elamarillo.com.br"><span class="e1">roberto.caliman</span><span class="e2">@elamarillo.com.br</span></a><button type="button" class="copia" data-copia="roberto.caliman@elamarillo.com.br" aria-live="polite" hidden><span class="c0"><span lang="pt">Copiar</span><span lang="en">Copy</span></span><span class="c1"><span lang="pt">Copiado</span><span lang="en">Copied</span></span></button></p>
+  <table class="lista">
+    <tr><th><span lang="pt">Telefone</span><span lang="en">Phone</span></th><td><a href="tel:+5511975115751">+55 11 97511-5751</a></td></tr>
+    <tr><th>LinkedIn</th><td><a href="https://www.linkedin.com/in/roberto-caliman">linkedin.com/in/roberto-caliman</a></td></tr>
+    <tr><th><span lang="pt">Produtora</span><span lang="en">Studio</span></th><td><a href="https://elamarillo.com.br">elamarillo.com.br</a></td></tr>
+    <tr><th><span lang="pt">Currículo</span><span lang="en">Résumé</span></th><td><a lang="pt" href="Roberto-Caliman-Curriculo-PT.pdf">PDF em português</a><a lang="en" href="Roberto-Caliman-Resume-EN.pdf">PDF in English</a></td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer><span lang="pt">Veículos e Gente: imagens captadas por Roberto Caliman para a Stock Car Brasil (GMD), 2017 e 2018. Publicidade: trechos dos filmes citados, sem som.</span><span lang="en">Vehicles and People: footage shot by Roberto Caliman for Stock Car Brasil (GMD), 2017 and 2018. Advertising: clips from the films listed, without sound.</span></footer>
+</div>
+
+<script>
+(function(){
+  var h=document.documentElement,b=document.querySelectorAll('.lingua button'),remede=null;
+  var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vs=[].slice.call(document.querySelectorAll('video[data-auto]'));
+  /* (02/12) nomes para leitor de tela, tirados do texto que já está na tela (legenda do plano, título do filme) */
+  var T={pt:{t:'Roberto Caliman · Veículos',v:'Vídeo sem som',f:'Trecho sem som do filme',r:'Retrato de piloto',p:'Tocar ou pausar',s:'Seções'},
+         en:{t:'Roberto Caliman · Vehicles',v:'Silent video',f:'Silent clip from the film',r:'Driver portrait',p:'Play or pause',s:'Sections'}};
+  function dito(el,l){if(!el)return '';var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('[lang='+(l==='en'?'pt':'en')+'],small'),function(x){x.parentNode.removeChild(x)});return c.textContent.replace(/\s+/g,' ').trim()}
+  function rotulos(l){var t=T[l];
+    vs.forEach(function(x){var f=x.closest('figure'),a=x.closest('.filme'),c=f&&f.querySelector('figcaption'),s;
+      if(a)s=t.f+' '+dito(a.querySelector('h3'),l); else if(x.closest('.retratos'))s=t.r; else if(x.closest('.topo'))s=t.v+': Interlagos, 2017'; else s=t.v+(c?': '+dito(c,l):'');
+      x.setAttribute('aria-label',x._m?t.p+': '+s:s)});
+    [].forEach.call(document.querySelectorAll('.retratos img'),function(i){i.alt=t.r});
+    var n=document.querySelector('.barra'); if(n)n.setAttribute('aria-label',t.s)}
+  /* língua: o # e o clique mandam e ficam guardados; sem eles, português para quem lê português ou está no Brasil, inglês para o resto */
+  function set(l,quieto){h.classList.remove('pt','en');h.classList.add(l);h.lang=l==='en'?'en':'pt-BR';document.title=T[l].t;
+    [].forEach.call(b,function(x){x.setAttribute('aria-pressed',x.dataset.l===l)}); rotulos(l); if(remede)remede();
+    if(quieto)return; try{localStorage.setItem('lingua',l)}catch(e){} if(location.hash!=='#'+l)history.replaceState(null,'','#'+l)}
+  [].forEach.call(b,function(x){x.onclick=function(){set(x.dataset.l)}});
+  var ini=location.hash==='#en'?'en':location.hash==='#pt'?'pt':null, auto=false;
+  if(!ini){try{ini=localStorage.getItem('lingua')}catch(e){}}
+  if(ini!=='pt'&&ini!=='en'){var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'pt']).join(',').toLowerCase(),fz='';
+    try{fz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    ini=(/(^|,)pt/.test(ls)||/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Santarem|Noronha|Eirunepe)$/.test(fz))?'pt':'en'; auto=true}
+  vs.forEach(function(x){x.setAttribute('role','img')});
+  set(ini,auto);
+  /* vídeo: toca só o que está na tela. Com movimento reduzido, ou se o aparelho bloquear o autoplay, fica no pôster com um
+     triângulo no canto e toca ou pausa no toque (ou Enter); nada de controle do navegador por cima da legenda. */
+  function manual(x){if(x._m)return; x._m=1; var f=x.closest('figure'); if(f)f.classList.add('manual'); x.setAttribute('role','button'); x.tabIndex=0; rotulos(h.classList.contains('en')?'en':'pt');
+    function alterna(){if(x.paused){x.preload='auto';var p=x.play();if(p&&p.catch)p.catch(function(){})}else x.pause()}
+    x.addEventListener('play',function(){if(f)f.classList.add('toca')}); x.addEventListener('pause',function(){if(f)f.classList.remove('toca')});
+    x.addEventListener('click',alterna); x.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();alterna()}})}
+  function tocar(x){if(calmo||x._m)return; if(x.preload!=='auto')x.preload='auto'; var p=x.play(); if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError')manual(x)})}
+  if(calmo)vs.forEach(manual);
+  /* Publicidade: o quadro do filme leva ao mesmo lugar do link da ficha */
+  [].forEach.call(document.querySelectorAll('.filme'),function(f){var a=f.querySelector('a.ver'),g=f.querySelector('figure'); if(!a||!g)return;
+    if(!calmo)g.style.cursor='pointer'; g.addEventListener('click',function(){if(!g.classList.contains('manual'))a.click()})});
+  /* pôsteres: na abertura só desce o do topo (os outros estão em data-poster); entram quando o topo começa a tocar, em 4 s
+     no máximo, ou antes se o plano chegar perto da tela. Sem JS, o <noscript> ao lado de cada vídeo mostra a imagem. */
+  function poste(x){if(x.dataset.poster&&!x.getAttribute('poster'))x.poster=x.dataset.poster}
+  function postes(){vs.forEach(poste)}
+  if(vs[0]&&!calmo){vs[0].addEventListener('playing',postes,{once:true});setTimeout(postes,4000)}else setTimeout(postes,800);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){poste(e.target);tocar(e.target)}else e.target.pause()})},{rootMargin:'150px 0px'});
+    vs.forEach(function(x){io.observe(x)});
+  } else vs.forEach(function(x){poste(x);tocar(x)});
+  /* (01/12) Par sincronizado: os dois clipes com o mesmo data-par têm os cortes nos mesmos instantes; quem começa a tocar
+     pega o tempo do outro, e um acerto a cada meio segundo corrige o que escapar (mais de 0,1 s). */
+  (function(){var g={};vs.forEach(function(x){var k=x.dataset.par;if(k)(g[k]=g[k]||[]).push(x)});
+    Object.keys(g).forEach(function(k){var a=g[k][0],c=g[k][1];if(!c)return;
+      function alinha(de,para){var d=para.duration||0,df=de.currentTime-para.currentTime;if(!d)return;
+        if(df>d/2)df-=d;else if(df<-d/2)df+=d;if(Math.abs(df)>0.1)para.currentTime=de.currentTime}
+      a.addEventListener('playing',function(){if(!c.paused&&c.readyState>2)alinha(c,a)});
+      c.addEventListener('playing',function(){if(!a.paused&&a.readyState>2)alinha(a,c)});
+      setInterval(function(){if(!a.paused&&!c.paused&&a.readyState>2&&c.readyState>2)alinha(a,c)},500)})})();
+
+  /* (30/11) Transição A, "faixa de pintura": cada cartela com a classe .faixa ganha a cortina (.limpa) e toca uma vez
+     quando a palavra chega aos 65% de cima. window.entradaFaixa(cartela) arma uma cartela avulsa; para trocar a entrada de
+     uma cartela (ex.: Veículos com a arte vetor), tire a classe .faixa dela e arme outra função. */
+  if(!calmo&&'IntersectionObserver' in window&&window.CSS&&CSS.supports('clip-path','polygon(0 0,1px 0,0 1px)')){
+    h.classList.add('gt-a');
+    var ia=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.parentNode.classList.add('vai');ia.unobserve(e.target)}})},{rootMargin:'0px 0px -35% 0px'});
+    window.entradaFaixa=function(c){var t=c.querySelector('h2'),l=document.createElement('i');l.className='limpa';l.setAttribute('aria-hidden','true');t.appendChild(l);
+      c.addEventListener('animationend',function(e){if(e.target===c&&e.animationName==='passa')c.classList.add('feita')});ia.observe(t)};
+    [].forEach.call(document.querySelectorAll('.cartela.faixa'),window.entradaFaixa);
+  }
+
+  /* (02/12) Orientação: fio de cinco setores no alto (em que seção estou, quanto falta) e barra de seções que aparece ao
+     rolar para cima e some ao descer. O clique corta seco para a seção, sem mexer no # da língua. */
+  (function(){
+    var secs=['veiculos','gente','publicidade','como','contato'].map(function(i){return document.getElementById(i)});
+    var st=document.querySelector('.setores'),segs=st.children,barra=document.querySelector('.barra'),links=barra.querySelectorAll('a.s');
+    var topo=document.getElementById('topo'),fe=secs[4],ys=[],fim=0,uy=scrollY,ac=0,tick=false;
+    function mede(){ys=secs.map(function(s){return s.getBoundingClientRect().top+scrollY}); var alt=document.documentElement.scrollHeight; fim=alt-innerHeight;
+      for(var i=0;i<5;i++)segs[i].style.flexGrow=Math.max(1,Math.round((i<4?ys[i+1]:alt)-ys[i]));
+      var t=fe.querySelector('h2').getBoundingClientRect(),r=fe.getBoundingClientRect(); fe.style.setProperty('--cy',(t.top+t.height/2-r.top)+'px'); fe.style.setProperty('--alt',r.height+'px')}
+    function roda(){tick=false; var y=scrollY,ref=y+innerHeight*.35,at=-1;
+      for(var i=0;i<5;i++){var a=ys[i],z=i<4?ys[i+1]:fim+innerHeight*.35,p=(ref-a)/Math.max(1,z-a); p=p<0?0:p>1?1:p; segs[i].style.setProperty('--p',p.toFixed(4)); if(ref>=a)at=i}
+      for(var j=0;j<links.length;j++){if(j===at)links[j].setAttribute('aria-current','true');else links[j].removeAttribute('aria-current')}
+      var passou=y>topo.offsetHeight*.6,d=y-uy; st.classList.toggle('on',passou); if(d)ac=(d>0)===(ac>0)?ac+d:d;
+      if(!passou)barra.classList.remove('on'); else if(ac<-12)barra.classList.add('on'); else if(ac>24)barra.classList.remove('on');
+      uy=y}
+    remede=function(){mede();roda()};
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(roda)}},{passive:true});
+    addEventListener('resize',remede); addEventListener('load',remede); h.classList.add('nav'); remede();
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-vai]'); if(!a)return; var s=document.getElementById(a.dataset.vai); if(!s)return;
+      e.preventDefault(); s.scrollIntoView({block:'start'}); if(!s.hasAttribute('tabindex'))s.setAttribute('tabindex','-1'); s.focus({preventScroll:true})});
+    [].forEach.call(document.querySelectorAll('.copia'),function(bt){if(!(navigator.clipboard&&navigator.clipboard.writeText))return; bt.hidden=false;
+      bt.addEventListener('click',function(){navigator.clipboard.writeText(bt.dataset.copia).then(function(){bt.classList.add('ok');setTimeout(function(){bt.classList.remove('ok')},2000)},function(){})})});
+  })();
+
+})();
+</script>
+</body>
+</html>
