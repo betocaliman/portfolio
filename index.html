@@ -134,6 +134,9 @@ figure.manual.toca::before,.topo figure.manual::before{display:none}
 .recuo{padding:var(--ar) var(--g)}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px);padding:0 var(--g)}
 .dupla + .dupla{margin-top:clamp(8px,1vw,16px)}
+/* (07/12) Detalhes: mosaico de três colunas do tablet para cima; no celular, um plano por linha, como o resto da página */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,16px);padding:0 var(--g)}
+.bloco>.sangra + .sangra{margin-top:var(--ar)}   /* dois planos sangrados seguidos não encostam */
 
 /* Gente */
 #b-duelo{margin-top:var(--ar)}#b-duelo .recuo{padding-top:clamp(8px,1vw,16px);padding-bottom:0}
@@ -197,7 +200,7 @@ figure.manual.toca::before,.topo figure.manual::before{display:none}
 .gt-a .fecho:not(.feita) .lista th{color:var(--campo)}
 .gt-a .fecho:not(.feita) .lista th,.gt-a .fecho:not(.feita) .lista td{border-top-color:var(--campo)}
 
-/* orientação (02/12, A1): a página como uma volta em cinco setores. Um fio de 4 px no alto mostra a seção e quanto falta;
+/* orientação (02/12, A1): a página como uma volta em seis setores (eram cinco até 07/12). Um fio de 4 px no alto mostra a seção e quanto falta;
    a barra com as seções só aparece quando se rola para cima. Só com JS (html.nav). */
 .setores,.barra{display:none}
 .nav .setores{display:flex;position:fixed;z-index:21;top:0;left:0;right:0;height:4px;gap:4px;background:var(--campo);opacity:0;transition:opacity .25s;pointer-events:none}
@@ -221,11 +224,13 @@ footer{padding:clamp(48px,8vh,96px) var(--g) 40px;font-size:13px;color:var(--apa
   .filme .cred,.filme.dir .cred,.filme.vert .cred,.filme.sem .cred{grid-column:1/-1;grid-row:auto;text-align:left}
   .filme.vert figure{grid-column:1/10}
   .retratos{grid-template-columns:1fr 1fr}
+  .trio{grid-template-columns:1fr 1fr}   /* tablet: duas colunas */
+  .trio.tres{grid-template-columns:repeat(3,1fr)}   /* a fileira de três continua inteira */
 }
 @media (max-width:700px){
   .cheio{height:auto;aspect-ratio:4/5}
   #assinatura,#carro-azul{aspect-ratio:16/9}   /* (07/12) cinco takes com o carro em pontos diferentes do quadro: no celular fica inteiro, como a assinatura */
-  .dupla,.par{grid-template-columns:1fr}
+  .dupla,.par,.trio,.trio.tres{grid-template-columns:1fr}
   .fm{grid-template-columns:1fr}
   .topo{min-height:620px}
   .topo video{object-position:30% 50%}
@@ -240,7 +245,8 @@ footer{padding:clamp(48px,8vh,96px) var(--g) 40px;font-size:13px;color:var(--apa
   .email .e2{margin-left:.012em}
   .nav .barra{height:52px}
   .barra .b-nome,.barra .lingua{display:none}
-  .barra ul{width:100%;margin:0;justify-content:space-between;gap:0}
+  .barra ul{width:auto;flex:1 1 auto;min-width:0;margin:0 calc(-1*var(--g));padding:0 var(--g);justify-content:space-between;gap:20px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .barra ul::-webkit-scrollbar{display:none}
   .barra a.s{font-size:14px;padding:13px 0}
 }
 @media (max-width:359px){.barra a.s{font-size:12.5px}}
@@ -312,11 +318,12 @@ footer{padding:clamp(48px,8vh,96px) var(--g) 40px;font-size:13px;color:var(--apa
 </head>
 <body>
 <div class="folha">
-<div class="setores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="setores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <nav class="barra" aria-label="Seções">
   <a class="b-nome" href="#topo" data-vai="topo">Roberto Caliman</a>
   <ul>
     <li><a class="s" href="#veiculos" data-vai="veiculos"><span lang="pt">Veículos</span><span lang="en">Vehicles</span></a></li>
+    <li><a class="s" href="#detalhes" data-vai="detalhes"><span lang="pt">Detalhes</span><span lang="en">Details</span></a></li>
     <li><a class="s" href="#gente" data-vai="gente"><span lang="pt">Gente</span><span lang="en">People</span></a></li>
     <li><a class="s" href="#publicidade" data-vai="publicidade"><span lang="pt">Publicidade</span><span lang="en">Advertising</span></a></li>
     <li><a class="s" href="#como" data-vai="como"><span lang="pt">Como trabalho</span><span lang="en">How I work</span></a></li>
@@ -353,50 +360,54 @@ footer{padding:clamp(48px,8vh,96px) var(--g) 40px;font-size:13px;color:var(--apa
   </table>
 </section>
 
-<!-- Detalhes -->
-<div class="bloco" id="b-detalhe">
-  <div class="recuo"><figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/ve-B-seq.jpg" data-auto><source src="v/ve-B-seq-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/ve-B-seq-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/ve-B-seq.mp4" type="video/mp4"></video><noscript><img src="v/ve-B-seq.jpg" alt=""></noscript><figcaption>Velopark, 2018</figcaption></figure></div>
-  <div class="dupla">
-    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/ve-V.jpg" data-auto><source src="v/ve-V.mp4" type="video/mp4"></video><noscript><img src="v/ve-V.jpg" alt=""></noscript><figcaption>Velo Città, 2017</figcaption></figure>
-    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-016.jpg" data-auto><source src="v/t18-016.mp4" type="video/mp4"></video><noscript><img src="v/t18-016.jpg" alt=""></noscript><figcaption>2018</figcaption></figure>
-  </div>
-  <div class="dupla">
-    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/cv-det.jpg" data-auto><source src="v/cv-det.mp4" type="video/mp4"></video><noscript><img src="v/cv-det.jpg" alt=""></noscript><figcaption>Curvelo, 2017</figcaption></figure>
-    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/ve-H.jpg" data-auto><source src="v/ve-H.mp4" type="video/mp4"></video><noscript><img src="v/ve-H.jpg" alt=""></noscript><figcaption><span lang="pt">Chuva, Velopark, 2018</span><span lang="en">Rain, Velopark, 2018</span></figcaption></figure>
-  </div>
-</div>
-
-<!-- Boxes e pit stop -->
-<div class="bloco" id="b-boxes">
+<!-- Planos de Veículos -->
+<div class="bloco" id="b-veiculos">
+  <div class="recuo"><figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-031.jpg" data-auto><source src="v/t18-031-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/t18-031-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/t18-031.mp4" type="video/mp4"></video><noscript><img src="v/t18-031.jpg" alt=""></noscript><figcaption>2018</figcaption></figure></div>
   <figure class="plano sangra r239"><video muted loop playsinline preload="none" data-poster="v/cx-pit.jpg" data-auto><source src="v/cx-pit-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/cx-pit.mp4" type="video/mp4"></video><noscript><img src="v/cx-pit.jpg" alt=""></noscript><figcaption>Pit stop, Cascavel, 2018</figcaption></figure>
+  <figure class="plano sangra cheio" id="carro-azul"><video muted loop playsinline preload="none" data-poster="v/vp18-azul.jpg" data-auto><source src="v/vp18-azul-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/vp18-azul-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/vp18-azul.mp4" type="video/mp4"></video><noscript><img src="v/vp18-azul.jpg" alt=""></noscript><figcaption>Velopark, 2018</figcaption></figure>
+  <div class="recuo"><figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/i18-nd.jpg" data-auto><source src="v/i18-nd-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/i18-nd-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/i18-nd.mp4" type="video/mp4"></video><noscript><img src="v/i18-nd.jpg" alt=""></noscript><figcaption>Interlagos, 2018</figcaption></figure></div>
+  <!-- os planos que o Beto não numerou continuam, na forma e na ordem que já tinham; a assinatura fecha -->
   <div class="recuo"><figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/f17.jpg" data-auto><source src="v/f17-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/f17.mp4" type="video/mp4"></video><noscript><img src="v/f17.jpg" alt=""></noscript><figcaption><span lang="pt">Saída de boxes em slow, 2017</span><span lang="en">Pit exit in slow motion, 2017</span></figcaption></figure></div>
   <div class="dupla">
     <figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/f19-seq.jpg" data-auto><source src="v/f19-seq.mp4" type="video/mp4"></video><noscript><img src="v/f19-seq.jpg" alt=""></noscript><figcaption>Pit stop, Goiânia, 2017</figcaption></figure>
     <figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/ve-AF.jpg" data-auto style="object-position:50% 100%"><source src="v/ve-AF.mp4" type="video/mp4"></video><noscript><img src="v/ve-AF.jpg" alt=""></noscript><figcaption>Velo Città, 2018</figcaption></figure>
   </div>
-  <div class="dupla">
-    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/ve-I.jpg" data-auto><source src="v/ve-I.mp4" type="video/mp4"></video><noscript><img src="v/ve-I.jpg" alt=""></noscript><figcaption><span lang="pt">Boxes na chuva, Velopark, 2018</span><span lang="en">Pit lane in the rain, Velopark, 2018</span></figcaption></figure>
-    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-004s.jpg" data-auto><source src="v/t18-004s.mp4" type="video/mp4"></video><noscript><img src="v/t18-004s.jpg" alt=""></noscript><figcaption>2018</figcaption></figure>
-  </div>
-</div>
-
-<!-- Camera car -->
-<div class="bloco" id="b-cameracar">
-  <figure class="plano sangra cheio" id="carro-azul"><video muted loop playsinline preload="none" data-poster="v/vp18-azul.jpg" data-auto><source src="v/vp18-azul-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/vp18-azul-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/vp18-azul.mp4" type="video/mp4"></video><noscript><img src="v/vp18-azul.jpg" alt=""></noscript><figcaption>Velopark, 2018</figcaption></figure>
   <div class="recuo"><figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/cx-31s.jpg" data-auto><source src="v/cx-31s-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/cx-31s.mp4" type="video/mp4"></video><noscript><img src="v/cx-31s.jpg" alt=""></noscript><figcaption>Cascavel, 2018</figcaption></figure></div>
-  <div class="dupla">
+  <div class="trio tres">
     <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/mb-12.jpg" data-auto><source src="v/mb-12.mp4" type="video/mp4"></video><noscript><img src="v/mb-12.jpg" alt=""></noscript><figcaption>Goiânia, 2018</figcaption></figure>
     <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/cp-32.jpg" data-auto><source src="v/cp-32.mp4" type="video/mp4"></video><noscript><img src="v/cp-32.jpg" alt=""></noscript><figcaption>Cascavel, 2018</figcaption></figure>
-  </div>
-  <div class="dupla">
-    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-154.jpg" data-auto><source src="v/t18-154.mp4" type="video/mp4"></video><noscript><img src="v/t18-154.jpg" alt=""></noscript><figcaption><span lang="pt">Safety car ao pôr do sol, 2018</span><span lang="en">Safety car at sunset, 2018</span></figcaption></figure>
-    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-031.jpg" data-auto><source src="v/t18-031.mp4" type="video/mp4"></video><noscript><img src="v/t18-031.jpg" alt=""></noscript><figcaption>2018</figcaption></figure>
-  </div>
-  <div class="dupla">
-    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/i18-cc.jpg" data-auto><source src="v/i18-cc.mp4" type="video/mp4"></video><noscript><img src="v/i18-cc.jpg" alt=""></noscript><figcaption>Interlagos, 2018</figcaption></figure>
     <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/i18-chuva.jpg" data-auto><source src="v/i18-chuva.mp4" type="video/mp4"></video><noscript><img src="v/i18-chuva.jpg" alt=""></noscript><figcaption>Interlagos, 2018</figcaption></figure>
   </div>
   <figure class="plano sangra cheio" id="assinatura" style="margin-top:var(--ar)"><video muted loop playsinline preload="none" data-poster="v/cv-assinatura.jpg" data-auto><source src="v/cv-assinatura-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/cv-assinatura-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/cv-assinatura.mp4" type="video/mp4"></video><noscript><img src="v/cv-assinatura.jpg" alt=""></noscript><figcaption><span lang="pt">Assinatura, Curvelo, 2017</span><span lang="en">End tag, Curvelo, 2017</span></figcaption></figure>
+</div>
+
+<!-- DETALHES -->
+<section class="cartela faixa" id="detalhes">
+  <h2 class="chave"><span lang="pt" class="l-D" style="--k:6.884">Detalhes</span><span lang="en" class="l-D" style="--k:5.404">Details</span></h2>
+</section>
+<!-- um plano largo abre; os outros entram no mosaico, na ordem do Beto -->
+<div class="bloco" id="b-detalhe">
+  <div class="recuo"><figure class="plano r239"><video muted loop playsinline preload="none" data-poster="v/ve-B-seq.jpg" data-auto><source src="v/ve-B-seq-1920.mp4" type="video/mp4" media="(min-width:1000px) and (-webkit-min-device-pixel-ratio:1.5), (min-width:1000px) and (min-resolution:1.5dppx), (min-width:1700px)"><source src="v/ve-B-seq-1440.mp4" type="video/mp4" media="(min-width:1000px)"><source src="v/ve-B-seq.mp4" type="video/mp4"></video><noscript><img src="v/ve-B-seq.jpg" alt=""></noscript><figcaption>Velopark, 2018</figcaption></figure></div>
+  <div class="trio">
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/ve-V.jpg" data-auto><source src="v/ve-V.mp4" type="video/mp4"></video><noscript><img src="v/ve-V.jpg" alt=""></noscript><figcaption>Velo Città, 2017</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-016.jpg" data-auto><source src="v/t18-016.mp4" type="video/mp4"></video><noscript><img src="v/t18-016.jpg" alt=""></noscript><figcaption>2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/cv-det.jpg" data-auto><source src="v/cv-det.mp4" type="video/mp4"></video><noscript><img src="v/cv-det.jpg" alt=""></noscript><figcaption>Curvelo, 2017</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/ve-H.jpg" data-auto><source src="v/ve-H.mp4" type="video/mp4"></video><noscript><img src="v/ve-H.jpg" alt=""></noscript><figcaption><span lang="pt">Chuva, Velopark, 2018</span><span lang="en">Rain, Velopark, 2018</span></figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/ve-I.jpg" data-auto><source src="v/ve-I.mp4" type="video/mp4"></video><noscript><img src="v/ve-I.jpg" alt=""></noscript><figcaption><span lang="pt">Boxes na chuva, Velopark, 2018</span><span lang="en">Pit lane in the rain, Velopark, 2018</span></figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vp18-lanternas.jpg" data-auto><source src="v/vp18-lanternas.mp4" type="video/mp4"></video><noscript><img src="v/vp18-lanternas.jpg" alt=""></noscript><figcaption><span lang="pt">Chuva, Velopark, 2018</span><span lang="en">Rain, Velopark, 2018</span></figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vp18-mangueiras.jpg" data-auto><source src="v/vp18-mangueiras.mp4" type="video/mp4"></video><noscript><img src="v/vp18-mangueiras.jpg" alt=""></noscript><figcaption><span lang="pt">Chuva, Velopark, 2018</span><span lang="en">Rain, Velopark, 2018</span></figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vp18-aro.jpg" data-auto><source src="v/vp18-aro.mp4" type="video/mp4"></video><noscript><img src="v/vp18-aro.jpg" alt=""></noscript><figcaption><span lang="pt">Chuva, Velopark, 2018</span><span lang="en">Rain, Velopark, 2018</span></figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-154.jpg" data-auto><source src="v/t18-154.mp4" type="video/mp4"></video><noscript><img src="v/t18-154.jpg" alt=""></noscript><figcaption><span lang="pt">Safety car ao pôr do sol, 2018</span><span lang="en">Safety car at sunset, 2018</span></figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/t18-004s.jpg" data-auto><source src="v/t18-004s.mp4" type="video/mp4"></video><noscript><img src="v/t18-004s.jpg" alt=""></noscript><figcaption>2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vp18-fumaca.jpg" data-auto><source src="v/vp18-fumaca.mp4" type="video/mp4"></video><noscript><img src="v/vp18-fumaca.jpg" alt=""></noscript><figcaption>Velopark, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vc18-placa.jpg" data-auto><source src="v/vc18-placa.mp4" type="video/mp4"></video><noscript><img src="v/vc18-placa.jpg" alt=""></noscript><figcaption>Velo Città, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vc18-curva.jpg" data-auto><source src="v/vc18-curva.mp4" type="video/mp4"></video><noscript><img src="v/vc18-curva.jpg" alt=""></noscript><figcaption>Velo Città, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vc18-letreiro.jpg" data-auto><source src="v/vc18-letreiro.mp4" type="video/mp4"></video><noscript><img src="v/vc18-letreiro.jpg" alt=""></noscript><figcaption>Velo Città, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vc18-contrasol.jpg" data-auto><source src="v/vc18-contrasol.mp4" type="video/mp4"></video><noscript><img src="v/vc18-contrasol.jpg" alt=""></noscript><figcaption>Velo Città, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vc18-safety.jpg" data-auto><source src="v/vc18-safety.mp4" type="video/mp4"></video><noscript><img src="v/vc18-safety.jpg" alt=""></noscript><figcaption>Velo Città, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vc18-muro.jpg" data-auto><source src="v/vc18-muro.mp4" type="video/mp4"></video><noscript><img src="v/vc18-muro.jpg" alt=""></noscript><figcaption>Velo Città, 2018</figcaption></figure>
+    <figure class="plano r169"><video muted loop playsinline preload="none" data-poster="v/vc18-pilotos.jpg" data-auto><source src="v/vc18-pilotos.mp4" type="video/mp4"></video><noscript><img src="v/vc18-pilotos.jpg" alt=""></noscript><figcaption>Velo Città, 2018</figcaption></figure>
+  </div>
 </div>
 
 <!-- GENTE -->
@@ -435,47 +446,47 @@ footer{padding:clamp(48px,8vh,96px) var(--g) 40px;font-size:13px;color:var(--apa
 <div id="filmes">
   <article class="filme">
     <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-mikes.jpg" data-auto><source src="v/pub-mikes.mp4" type="video/mp4"></video><noscript><img src="v/pub-mikes.jpg" alt=""></noscript></figure>
-    <div class="cred"><h3>Onde tem cerveja, pode ter Mike's<small>Ambev, Draftline</small></h3>
+    <div class="cred"><h3>Onde tem cerveja, pode ter Mike's<small>Ambev, Draftline, 2022</small></h3>
       <p><span lang="pt">Filme da campanha Mike's In a Beer World, da FCB New York. Produção de filme, OOH e GIFs. A campanha ganhou Leão de Prata em Cannes 2022, duas Pratas e um Bronze no Clio 2023.</span><span lang="en">Film from the Mike's In a Beer World campaign, by FCB New York. Film, OOH and GIF production. The campaign won a Silver Lion at Cannes 2022, two Silver and one Bronze at the 2023 Clio Awards.</span><br><a class="ver" href="https://www.lovethework.com/work-awards/campaigns/mikes-in-a-beer-world-767832" target="_blank" rel="noopener"><span lang="pt">Ver no Cannes Lions</span><span lang="en">See it at Cannes Lions</span></a></p></div>
   </article>
   <article class="filme dir">
     <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-disney.jpg" data-auto><source src="v/pub-disney.mp4" type="video/mp4"></video><noscript><img src="v/pub-disney.jpg" alt=""></noscript></figure>
-    <div class="cred"><h3>Mansão Disney+<small>Disney+ Brasil</small></h3>
+    <div class="cred"><h3>Mansão Disney+<small>Disney+ Brasil, 2025</small></h3>
       <p><span lang="pt">Codireção. Dez criadores de conteúdo em duas diárias. O filme principal tem 2,3 milhões de views.</span><span lang="en">Co-direction. Ten content creators in two shoot days. The main film has 2.3 million views.</span><br><a class="ver" href="https://www.youtube.com/watch?v=0mn3KazB05M" target="_blank" rel="noopener"><span lang="pt">Assistir</span><span lang="en">Watch</span></a></p></div>
   </article>
   <article class="filme">
     <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-percy.jpg" data-auto><source src="v/pub-percy.mp4" type="video/mp4"></video><noscript><img src="v/pub-percy.jpg" alt=""></noscript></figure>
-    <div class="cred"><h3><span lang="pt">Percy Jackson e os Olimpianos</span><span lang="en">Percy Jackson and the Olympians</span><small>Disney+</small></h3>
+    <div class="cred"><h3><span lang="pt">Percy Jackson e os Olimpianos</span><span lang="en">Percy Jackson and the Olympians</span><small>Disney+, 2025</small></h3>
       <p><span lang="pt">Codireção. 4,2 milhões de views.</span><span lang="en">Co-direction. 4.2 million views.</span><br><a class="ver" href="https://www.youtube.com/watch?v=X_CyzMxyGsQ" target="_blank" rel="noopener"><span lang="pt">Assistir</span><span lang="en">Watch</span></a></p></div>
   </article>
   <article class="filme vert" id="f-zootopia">
     <figure class="r45"><video muted loop playsinline preload="none" data-poster="v/pub-zootopia.jpg" data-auto><source src="v/pub-zootopia.mp4" type="video/mp4"></video><noscript><img src="v/pub-zootopia.jpg" alt=""></noscript></figure>
-    <div class="cred"><h3>Zootopia 2<small>Disney</small></h3>
+    <div class="cred"><h3>Zootopia 2<small>Disney, 2025</small></h3>
       <p><span lang="pt">Codireção da campanha de lançamento com o elenco brasileiro de dublagem.</span><span lang="en">Co-direction of the launch campaign with the Brazilian voice cast.</span><br><a class="ver" href="https://www.youtube.com/watch?v=0mFMfBFcjCo" target="_blank" rel="noopener"><span lang="pt">Assistir</span><span lang="en">Watch</span></a></p></div>
   </article>
   <article class="filme dir">
     <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-teyvat.jpg" data-auto><source src="v/pub-teyvat.mp4" type="video/mp4"></video><noscript><img src="v/pub-teyvat.jpg" alt=""></noscript></figure>
-    <div class="cred"><h3><span lang="pt">Viajantes de Teyvat</span><span lang="en">Teyvat Travelers</span><small>HoYoverse, Genshin Impact</small></h3>
+    <div class="cred"><h3><span lang="pt">Viajantes de Teyvat</span><span lang="en">Teyvat Travelers</span><small>HoYoverse, Genshin Impact, <span lang="pt">2024&nbsp;e&nbsp;2025</span><span lang="en">2024&nbsp;and&nbsp;2025</span></small></h3>
       <p><span lang="pt">Direção e fotografia dos 15 episódios. 3,8 milhões de views.</span><span lang="en">Direction and cinematography of all 15 episodes. 3.8 million views.</span><br><a class="ver" href="https://www.youtube.com/watch?v=hjeWVePC0KA" target="_blank" rel="noopener"><span lang="pt">Episódio 14</span><span lang="en">Episode 14</span></a></p></div>
   </article>
   <article class="filme" id="f-origins">
     <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-origins.jpg" data-auto><source src="v/pub-origins.mp4" type="video/mp4"></video><noscript><img src="v/pub-origins.jpg" alt=""></noscript></figure>
-    <div class="cred"><h3>Origins<small>Team Liquid, Alienware</small></h3>
+    <div class="cred"><h3>Origins<small>Team Liquid, Alienware, 2022</small></h3>
       <p><span lang="pt">Série global do Team Liquid com jogadores e streamers do time. Codireção com Gabriel Tye e direção de fotografia dos episódios produzidos no Brasil pela El Amarillo, Daiki e Nesk.</span><span lang="en">Team Liquid's global series with the team's players and streamers. Co-direction with Gabriel Tye and cinematography on the episodes produced in Brazil by El Amarillo, Daiki and Nesk.</span><br><a class="ver" href="https://www.youtube.com/watch?v=33UyqAX9oPM" target="_blank" rel="noopener"><span lang="pt">Episódio Daiki</span><span lang="en">Daiki episode</span></a></p></div>
   </article>
   <article class="filme dir">
     <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-tocha.jpg" data-auto><source src="v/pub-tocha.mp4" type="video/mp4"></video><noscript><img src="v/pub-tocha.jpg" alt=""></noscript></figure>
-    <div class="cred"><h3>Abraçando o Brasil<small>Bradesco, Conspiração Filmes</small></h3>
+    <div class="cred"><h3>Abraçando o Brasil<small>Bradesco, Conspiração Filmes, 2016</small></h3>
       <p><span lang="pt">Codireção de fotografia da websérie do revezamento da tocha olímpica Rio 2016. Quase 20 milhões de views.</span><span lang="en">Co-cinematographer on the Rio 2016 Olympic torch relay web series. Nearly 20 million views.</span><br><a class="ver" href="https://www.youtube.com/watch?v=zrRV_lJ6EPw" target="_blank" rel="noopener"><span lang="pt">Episódio 6</span><span lang="en">Episode 6</span></a></p></div>
   </article>
   <article class="filme vert" id="f-pernambucanas">
     <figure class="r45"><video muted loop playsinline preload="none" data-poster="v/pub-pernambucanas.jpg" data-auto><source src="v/pub-pernambucanas.mp4" type="video/mp4"></video><noscript><img src="v/pub-pernambucanas.jpg" alt=""></noscript></figure>
-    <div class="cred"><h3><span lang="pt">Primavera Verão com Paolla Oliveira</span><span lang="en">Spring Summer with Paolla Oliveira</span><small>Pernambucanas</small></h3>
+    <div class="cred"><h3><span lang="pt">Primavera Verão com Paolla Oliveira</span><span lang="en">Spring Summer with Paolla Oliveira</span><small>Pernambucanas, 2021</small></h3>
       <p><span lang="pt">Direção. Coleção Primavera Verão 2021, com Paolla Oliveira.</span><span lang="en">Direction. Spring Summer 2021 collection, with Paolla Oliveira.</span></p></div>
   </article>
   <article class="filme dir" id="f-sicredi">
     <figure class="r239"><video muted loop playsinline preload="none" data-poster="v/pub-sicredi.jpg" data-auto><source src="v/pub-sicredi.mp4" type="video/mp4"></video><noscript><img src="v/pub-sicredi.jpg" alt=""></noscript></figure>
-    <div class="cred"><h3><span lang="pt">Uma Experiência de Viagem</span><span lang="en">A Travel Experience</span><small>Sicredi Visa Infinite</small></h3>
+    <div class="cred"><h3><span lang="pt">Uma Experiência de Viagem</span><span lang="en">A Travel Experience</span><small>Sicredi Visa Infinite, 2024</small></h3>
       <p><span lang="pt">Direção de fotografia da série com Zeca Camargo, Katia Barbosa e Bruno Gissoni, em Salvador, na Serra Gaúcha e em Bonito. Direção de Gabriel Tye.</span><span lang="en">Cinematography on the series with Zeca Camargo, Katia Barbosa and Bruno Gissoni, in Salvador, Serra Gaúcha and Bonito. Directed by Gabriel Tye.</span><br><a class="ver" href="https://www.youtube.com/watch?v=fT-ESMGuU5Y" target="_blank" rel="noopener"><span lang="pt">Episódio Salvador</span><span lang="en">Salvador episode</span></a></p></div>
   </article>
 </div>
@@ -609,18 +620,19 @@ footer{padding:clamp(48px,8vh,96px) var(--g) 40px;font-size:13px;color:var(--apa
     [].forEach.call(document.querySelectorAll('.cartela.faixa'),window.entradaFaixa);
   }
 
-  /* (02/12) Orientação: fio de cinco setores no alto (em que seção estou, quanto falta) e barra de seções que aparece ao
+  /* (02/12) Orientação: fio de setores no alto, um por seção (em que seção estou, quanto falta) e barra de seções que aparece ao
      rolar para cima e some ao descer. O clique corta seco para a seção, sem mexer no # da língua. */
   (function(){
-    var secs=['veiculos','gente','publicidade','como','contato'].map(function(i){return document.getElementById(i)});
+    var secs=['veiculos','detalhes','gente','publicidade','como','contato'].map(function(i){return document.getElementById(i)});
     var st=document.querySelector('.setores'),segs=st.children,barra=document.querySelector('.barra'),links=barra.querySelectorAll('a.s');
-    var topo=document.getElementById('topo'),fe=secs[4],ys=[],fim=0,uy=scrollY,ac=0,tick=false;
+    var topo=document.getElementById('topo'),N=secs.length,fe=secs[N-1],lista=barra.querySelector('ul'),ua=-1,ys=[],fim=0,uy=scrollY,ac=0,tick=false;
     function mede(){ys=secs.map(function(s){return s.getBoundingClientRect().top+scrollY}); var alt=document.documentElement.scrollHeight; fim=alt-innerHeight;
-      for(var i=0;i<5;i++)segs[i].style.flexGrow=Math.max(1,Math.round((i<4?ys[i+1]:alt)-ys[i]));
+      for(var i=0;i<N;i++)segs[i].style.flexGrow=Math.max(1,Math.round((i<N-1?ys[i+1]:alt)-ys[i]));
       var t=fe.querySelector('h2').getBoundingClientRect(),r=fe.getBoundingClientRect(); fe.style.setProperty('--cy',(t.top+t.height/2-r.top)+'px'); fe.style.setProperty('--alt',r.height+'px')}
     function roda(){tick=false; var y=scrollY,ref=y+innerHeight*.35,at=-1;
-      for(var i=0;i<5;i++){var a=ys[i],z=i<4?ys[i+1]:fim+innerHeight*.35,p=(ref-a)/Math.max(1,z-a); p=p<0?0:p>1?1:p; segs[i].style.setProperty('--p',p.toFixed(4)); if(ref>=a)at=i}
+      for(var i=0;i<N;i++){var a=ys[i],z=i<N-1?ys[i+1]:fim+innerHeight*.35,p=(ref-a)/Math.max(1,z-a); p=p<0?0:p>1?1:p; segs[i].style.setProperty('--p',p.toFixed(4)); if(ref>=a)at=i}
       for(var j=0;j<links.length;j++){if(j===at)links[j].setAttribute('aria-current','true');else links[j].removeAttribute('aria-current')}
+      if(at!==ua){ua=at; var e=links[at]; if(e&&lista.scrollWidth>lista.clientWidth)lista.scrollLeft=e.offsetLeft-lista.offsetLeft-(lista.clientWidth-e.offsetWidth)/2}
       var passou=y>topo.offsetHeight*.6,d=y-uy; st.classList.toggle('on',passou); if(d)ac=(d>0)===(ac>0)?ac+d:d;
       if(!passou)barra.classList.remove('on'); else if(ac<-12)barra.classList.add('on'); else if(ac>24)barra.classList.remove('on');
       uy=y}
